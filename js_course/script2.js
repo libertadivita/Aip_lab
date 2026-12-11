@@ -236,7 +236,7 @@ function func6_1(arr)
 
 let arr6_1 = [1, [2, 7, 8], [3, 4], [5, [6, 7]]];
 console.log(func6_1(arr6_1));
-*/
+
 
 
 
@@ -346,3 +346,23 @@ let res5_2 = arr5_2.some(function(elem, index)
 	return elem * index > 30;
 });
 console.log(res5_2);
+*/
+
+
+// Модуль 16
+
+
+let arr1_1 = [1, 2, 3, 4, 5];
+function func1_1(num1, num2, num3, num4, num5) {
+	return num1 + num2 + num3 + num4 + num5;
+}
+let res1_1 = func1_1(...arr1_1);
+console.log(res1_1);
+
+
+let arr3_1 = [1, 2, 3, 4, 5];
+let res3_1 = Math.min(...arr3_1);
+console.log(res3_1);
+
+
+
