@@ -379,7 +379,7 @@ function func2_1(...nums) {
 }
 let res2_1 = func2_1(1, 2, 3, 4, 5);
 console.log(res2_1);
-*/
+
 
 
 
@@ -498,3 +498,314 @@ function func12_2({width, height, color = 'black'}) {
 	console.log(width, height, color);
 }
 func12_2({color: 'red', width: 400, height: 500});
+*/
+
+
+
+// Модуль 19
+
+
+// №1
+let now1_1 = new Date();
+console.log(now1_1.getDate());
+
+// №2
+let now2_1 = new Date();
+console.log(now2_1.getMonth() + 1);
+
+// №3
+let now3_1 = new Date();
+console.log(now3_1.getFullYear());
+
+
+// №1
+let str4_1 = '2025-12-31';
+let res4_1 = str4_1.split('-').reverse().join('.');
+console.log(res4_1);
+
+
+// №1
+let date5_1 = new Date();
+console.log(date5_1.getDay());
+
+// №2
+let day6_1 = new Date().getDay();
+if (day6_1 === 0 || day6_1 === 6) {
+	console.log('выходной');
+} else {
+	console.log('рабочий');
+}
+
+// №3
+let day7_1 = new Date().getDay();
+let res7_1 = day7_1 === 0 ? 0 : 7 - day7_1;
+console.log(res7_1);
+
+
+// №1
+let months8_1 = [
+	'янв', 'фев', 'мар', 'апр', 'май', 'июн',
+	'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'
+];
+let month8_1 = new Date().getMonth();
+console.log(months8_1[month8_1]);
+
+
+let date9_1 = new Date(2007, 9, 12);
+let days9_1 = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+console.log(days9_1[date9_1.getDay()]);
+
+
+let date10_1 = new Date(2025, 0, 1);
+console.log(date10_1.getTime());
+
+
+// №1
+let date11_1 = new Date(1988, 2, 1);
+let date11_2 = new Date(2000, 0, 10);
+let diff11_1 = date11_2.getTime() - date11_1.getTime();
+console.log(diff11_1 / (1000 * 60 * 60 * 24));
+
+// №2
+let date12_1 = new Date();
+let date12_2 = new Date(2007, 9, 12);
+let diff12_1 = date12_1.getTime() - date12_2.getTime();
+console.log(diff12_1 / (1000 * 60 * 60 * 24 * 30));
+
+
+// №1
+let date13_1 = new Date(2000, 8, 1);
+let date13_2 = new Date(2010, 1, 15);
+let diff13_1 = date13_2 - date13_1;
+console.log(diff13_1);
+
+// №2
+console.log(diff13_1 / (1000 * 60 * 60 * 24));
+
+// №3
+console.log(diff13_1 / (1000 * 60 * 60 * 24 * 30));
+
+// №4
+console.log(diff13_1 / (1000 * 60 * 60 * 24 * 365));
+
+
+// №1
+function getLastDay26_1(year, month) {
+	return new Date(year, month + 1, 0).getDate();
+}
+console.log(getLastDay26_1(2025, 4));
+
+// №2
+let date27_1 = new Date(2025, 5, 0);
+let days27_1 = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+console.log(days27_1[date27_1.getDay()]);
+
+
+// №1
+function isLeap28_1(year) {
+	return new Date(year, 2, 0).getDate() === 29;
+}
+console.log(isLeap28_1(2020));
+
+
+// №1
+function checkDate29_1(year, month, day) {
+	let date = new Date(year, month, day);
+	return date.getFullYear() === year && date.getMonth() === month && date.getDate() === day;
+}
+console.log(checkDate29_1(2025, 0, 31));
+console.log(checkDate29_1(2025, 0, 32));
+
+
+// №1
+let now30_1 = new Date();
+let date30_1 = new Date(now30_1.getFullYear(), 11, 31);
+console.log(date30_1.getDay());
+
+// №1
+let now31_1 = new Date();
+let date31_1 = new Date(now31_1.getFullYear(), now31_1.getMonth() - 1, now31_1.getDate());
+console.log(date31_1.getDay());
+
+
+// №1
+let now32_1 = new Date();
+let date32_1 = new Date(now32_1.getFullYear() + 1, 11, 31);
+console.log(date32_1.getDay());
+
+// №2
+let now33_1 = new Date();
+let date33_1 = new Date(now33_1.getFullYear() + 1, now33_1.getMonth(), now33_1.getDate());
+console.log(date33_1.getDay());
+
+// №3
+let now34_1 = new Date();
+let date34_1 = new Date(now34_1.getFullYear() - 1, now34_1.getMonth(), now34_1.getDate());
+console.log(date34_1.getDay());
+
+
+// №1
+let now35_1 = new Date();
+let date35_1 = new Date(now35_1.getFullYear(), 0, 1);
+let date35_2 = new Date(now35_1.getFullYear(), 8, 10);
+let diff35_1 = date35_2 - date35_1;
+console.log(diff35_1 / (1000 * 60 * 60 * 24));
+
+// №2
+let now36_1 = new Date();
+let date36_1 = new Date(now36_1.getFullYear(), now36_1.getMonth(), 20);
+let date36_2 = new Date(now36_1.getFullYear(), now36_1.getMonth() + 1, 10);
+let diff36_1 = date36_2 - date36_1;
+console.log(diff36_1 / (1000 * 60 * 60 * 24));
+
+
+// №1
+let now37_1 = new Date();
+let date37_1 = new Date(now37_1.getFullYear(), now37_1.getMonth(), now37_1.getDate() - 1, 12);
+let diff37_1 = now37_1 - date37_1;
+console.log(diff37_1 / (1000 * 60 * 60));
+
+
+// №1
+let now38_1 = new Date();
+let start38_1 = new Date(now38_1.getFullYear(), now38_1.getMonth(), now38_1.getDate());
+let diff38_1 = now38_1 - start38_1;
+console.log(diff38_1 / (1000 * 60 * 60));
+
+
+// №1
+let now39_1 = new Date();
+let end39_1 = new Date(now39_1.getFullYear(), now39_1.getMonth(), now39_1.getDate() + 1);
+let diff39_1 = end39_1 - now39_1;
+console.log(diff39_1 / (1000 * 60 * 60));
+
+
+// №1
+let now40_1 = new Date();
+let year40_1 = now40_1.getFullYear();
+let count40_1 = 0;
+for (let y = 2000; y <= year40_1; y++) {
+	let date40_1 = new Date(y, 0, 1);
+	if (date40_1.getDay() === 0 || date40_1.getDay() === 6) {
+		count40_1++;
+	}
+}
+console.log(count40_1);
+
+
+// №1
+let now41_1 = new Date();
+let date41_1 = new Date(now41_1.getFullYear(), now41_1.getMonth(), now41_1.getDate());
+console.log((now41_1 - date41_1) / 1000);
+
+// №2
+let now42_1 = new Date();
+let date42_1 = new Date(now42_1.getFullYear(), now42_1.getMonth(), now42_1.getDate() + 1);
+console.log((date42_1 - now42_1) / 1000);
+
+// №3
+let now43_1 = new Date();
+let date43_1 = new Date(now43_1.getFullYear() + 1, 0, 1);
+console.log(Math.ceil((date43_1 - now43_1) / (1000 * 60 * 60 * 24)));
+
+// №4
+let now44_1 = new Date();
+let year44_1 = now44_1.getFullYear();
+let count44_1 = 0;
+for (let m = 0; m < 12; m++) {
+	let date44_1 = new Date(year44_1, m, 13);
+	if (date44_1.getDay() === 5) {
+		count44_1++;
+	}
+}
+console.log(count44_1);
+
+// №5
+let now45_1 = new Date();
+let date45_1 = new Date(now45_1.getFullYear(), now45_1.getMonth() - 3, now45_1.getDate());
+console.log(date45_1.getFullYear());
+
+// №6
+let now46_1 = new Date();
+let date46_1 = new Date(now46_1.getFullYear(), now46_1.getMonth() + 1, 0);
+console.log(date46_1.getDay());
+
+// №7
+let now47_1 = new Date();
+let year47_1 = now47_1.getFullYear();
+console.log(new Date(year47_1, 2, 0).getDate() === 29);
+
+// №8
+let now48_1 = new Date();
+let year48_1 = now48_1.getFullYear() - 1;
+while (new Date(year48_1, 2, 0).getDate() !== 29) {
+	year48_1--;
+}
+console.log(year48_1);
+
+// №9
+let now49_1 = new Date();
+let year49_1 = now49_1.getFullYear() + 1;
+while (new Date(year49_1, 2, 0).getDate() !== 29) {
+	year49_1++;
+}
+console.log(year49_1);
+
+
+// №1
+let date50_1 = '2020-11-30';
+let date50_2 = '2020-12-01';
+if (date50_1 > date50_2) {
+	console.log('date1 больше');
+} else if (date50_1 < date50_2) {
+	console.log('date2 больше');
+} else {
+	console.log('даты равны');
+}
+
+
+// №1
+let date51_1 = '09-21';
+let date51_2 = '09-23';
+if (date51_1 > date51_2) {
+	console.log('date1 больше');
+} else if (date51_1 < date51_2) {
+	console.log('date2 больше');
+} else {
+	console.log('даты равны');
+}
+
+
+// №1
+let date52_1 = '08-20';
+if (date52_1 >= '01-20' && date52_1 <= '02-18') { console.log('Водолей'); }
+else if (date52_1 >= '02-19' && date52_1 <= '03-20') { console.log('Рыбы'); }
+else if (date52_1 >= '03-21' && date52_1 <= '04-19') { console.log('Овен'); }
+else if (date52_1 >= '04-20' && date52_1 <= '05-20') { console.log('Телец'); }
+else if (date52_1 >= '05-21' && date52_1 <= '06-20') { console.log('Близнецы'); }
+else if (date52_1 >= '06-21' && date52_1 <= '07-22') { console.log('Рак'); }
+else if (date52_1 >= '07-23' && date52_1 <= '08-22') { console.log('Лев'); }
+else if (date52_1 >= '08-23' && date52_1 <= '09-22') { console.log('Дева'); }
+else if (date52_1 >= '09-23' && date52_1 <= '10-22') { console.log('Весы'); }
+else if (date52_1 >= '10-23' && date52_1 <= '11-21') { console.log('Скорпион'); }
+else if (date52_1 >= '11-22' && date52_1 <= '12-21') { console.log('Стрелец'); }
+else { console.log('Козерог'); }
+
+
+// №1
+let now53_1 = new Date();
+let noon53_1 = new Date(now53_1.getFullYear(), now53_1.getMonth(), now53_1.getDate(), 12);
+if (now53_1 > noon53_1) {
+	console.log('Полдень уже прошел');
+} else {
+	console.log('Полдень еще не наступил');
+}
+
+// №2
+let now54_1 = new Date();
+let midMonth54_1 = new Date(now54_1.getFullYear(), now54_1.getMonth(), 15);
+if (now54_1 > midMonth54_1) {
+	console.log('Половина месяца прошла');
+} else {
+	console.log('Половина месяца еще не прошла');
+}
