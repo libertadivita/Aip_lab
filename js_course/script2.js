@@ -366,3 +366,17 @@ console.log(res3_1);
 
 
 
+
+// Модуль 17
+
+
+
+function func2_1(...nums) {
+	let sum = 0;
+	for (let num of nums) {
+		sum += num;
+	}
+	return sum / nums.length;
+}
+let res2_1 = func2_1(1, 2, 3, 4, 5);
+console.log(res2_1);
