@@ -346,7 +346,6 @@ let res5_2 = arr5_2.some(function(elem, index)
 	return elem * index > 30;
 });
 console.log(res5_2);
-*/
 
 
 // Модуль 16
@@ -380,3 +379,122 @@ function func2_1(...nums) {
 }
 let res2_1 = func2_1(1, 2, 3, 4, 5);
 console.log(res2_1);
+*/
+
+
+
+// Модуль 18 
+
+
+let arr1_1 = ['John', 'Smit', 'development', 'programmer', 2000];
+let [name1_1, surname1_1, department1_1, position1_1, salary1_1] = arr1_1;
+console.log(name1_1, surname1_1, department1_1, position1_1, salary1_1);
+
+
+function func2_1() {
+	return ['John', 'Smit', 'development', 'programmer', 2000];
+}
+let [name2_1, surname2_1, department2_1, position2_1, salary2_1] = func2_1();
+console.log(name2_1, surname2_1, department2_1, position2_1, salary2_1);
+
+
+let arr3_1 = ['John', 'Smit', 'development', 'programmer', 2000];
+let [, , department3_1, position3_1] = arr3_1;
+console.log(department3_1, position3_1);
+
+
+let arr4_1 = ['John', 'Smit', 'development', 'programmer', 2000];
+let [name4_1, surname4_1, ...info4_1] = arr4_1;
+console.log(name4_1, surname4_1, info4_1);
+
+
+let arr5_1 = ['John', 'Smit', 'development', 'programmer'];
+let [name5_1, surname5_1, department5_1, position5_1 = 'trainee'] = arr5_1;
+console.log(name5_1, surname5_1, department5_1, position5_1);
+
+
+function func6_1() {
+	return (new Date).getDate();
+}
+function getMonth6_1() {
+	return new Date().getMonth() + 1;
+}
+function getYear6_1() {
+	return new Date().getFullYear();
+}
+let arr6_1 = [];
+let [year6_1 = getYear6_1(), month6_1 = getMonth6_1(), day6_1 = func6_1()] = arr6_1;
+console.log(year6_1, month6_1, day6_1);
+
+
+let options7_1 = {
+	color: 'red',
+	width: 400,
+	height: 500,
+};
+let {color7_1, width7_1, height7_1} = options7_1;
+console.log(color7_1, width7_1, height7_1);
+
+
+let options8_1 = {
+	color: 'red',
+	width: 400,
+	height: 500,
+};
+let {color: c8_1, width: w8_1, height: h8_1} = options8_1;
+console.log(c8_1, w8_1, h8_1);
+
+
+let options9_1 = {
+	width: 400,
+	height: 500,
+};
+let {color9_1 = 'black', width9_1, height9_1} = options9_1;
+console.log(color9_1, width9_1, height9_1);
+
+
+let options10_1 = {
+	width: 400,
+	height: 500,
+};
+let {color: c10_1 = 'black', width: w10_1, height: h10_1} = options10_1;
+console.log(c10_1, w10_1, h10_1);
+
+
+
+// №1
+function func11_1([name, surname, department, position, salary]) {
+	console.log(name, surname, department, position, salary);
+}
+func11_1(['John', 'Smit', 'development', 'programmer', 2000]);
+
+// №2
+function func11_2([name, surname, ...info]) {
+	console.log(name, surname, info);
+}
+func11_2(['John', 'Smit', 'development', 'programmer', 2000]);
+
+// №3
+function func11_3([name, surname, department, position = 'junior']) {
+	console.log(name, surname, department, position);
+}
+func11_3(['John', 'Smit', 'development']);
+
+// №4
+function func11_4(department, [name, surname], [year, month, day]) {
+	console.log(department, name, surname, year, month, day);
+}
+func11_4('development', ['John', 'Smit'], [2018, 12, 31]);
+
+
+// №1
+function func12_1({color, width, height}) {
+	console.log(color, width, height);
+}
+func12_1({color: 'red', width: 400, height: 500});
+
+// №2
+function func12_2({width, height, color = 'black'}) {
+	console.log(width, height, color);
+}
+func12_2({color: 'red', width: 400, height: 500});
